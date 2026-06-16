@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
 import * as THREE from "three";
+import { Glow } from "./Glow";
 
 /** Height of the core's emissive heart — flows converge here. */
 export const CORE_TARGET = new THREE.Vector3(0, 7, 0);
@@ -60,11 +61,14 @@ export function Core() {
       </mesh>
 
       {/* glowing heart where flows converge */}
-      <mesh ref={heart} position={[0, 7, 0]}>
-        <icosahedronGeometry args={[0.9, 0]} />
-        <meshStandardMaterial color="#eafdff" emissive={accent} emissiveIntensity={2} toneMapped={false} />
-      </mesh>
-      <pointLight position={[0, 7, 0]} color={accent} intensity={3} distance={60} />
+      <group position={[0, 7, 0]}>
+        <mesh ref={heart}>
+          <icosahedronGeometry args={[0.9, 0]} />
+          <meshStandardMaterial color="#eafdff" emissive={accent} emissiveIntensity={2} toneMapped={false} />
+        </mesh>
+        <Glow color={accent} size={9} opacity={0.5} />
+        <pointLight color={accent} intensity={3} distance={60} />
+      </group>
 
       {/* orbiting halo ring */}
       <mesh ref={halo} position-y={7} rotation-x={Math.PI / 2.3}>

@@ -93,11 +93,11 @@ export function Ocean() {
           // fine sparkle
           float sparkle = pow(max(dot(vNormalW, halfV), 0.0), 400.0);
 
-          vec3 col = base + spec * 0.9 + sparkle * 1.2;
-          gl_FragColor = vec4(col, 0.95);
+          vec3 col = base + spec * 0.6 + sparkle * 0.7;
+          gl_FragColor = vec4(col, 1.0);
         }
       `,
-      transparent: true,
+      transparent: false,
     });
   }, []);
 

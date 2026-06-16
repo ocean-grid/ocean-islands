@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Sky, Environment, Float } from "@react-three/drei";
-import { EffectComposer, Bloom, Vignette } from "@react-three/postprocessing";
+import { OrbitControls, Sky, Float } from "@react-three/drei";
 import * as THREE from "three";
 import type { PlacedIsland } from "@/lib/types";
 import { Ocean } from "./Ocean";
@@ -47,9 +46,8 @@ export function Scene({ islands, activeDistrict, query, selectedId, onSelect }: 
       }}
     >
       <Sky sunPosition={[70, 24, 30]} turbidity={8} rayleigh={2.2} mieCoefficient={0.006} mieDirectionalG={0.85} />
-      <Environment preset="sunset" />
 
-      <ambientLight intensity={0.45} />
+      <ambientLight intensity={0.6} />
       <hemisphereLight args={["#cdeaff", "#06283d", 0.6]} />
       <directionalLight
         position={[70, 90, 30]}
@@ -93,11 +91,6 @@ export function Scene({ islands, activeDistrict, query, selectedId, onSelect }: 
         maxPolarAngle={Math.PI / 2.1}
         target={[0, 4, 0]}
       />
-
-      <EffectComposer>
-        <Bloom mipmapBlur intensity={0.8} luminanceThreshold={0.55} luminanceSmoothing={0.2} />
-        <Vignette eskil={false} offset={0.25} darkness={0.7} />
-      </EffectComposer>
     </Canvas>
   );
 }

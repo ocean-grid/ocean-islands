@@ -6,6 +6,7 @@ import { Html } from "@react-three/drei";
 import * as THREE from "three";
 import type { PlacedIsland } from "@/lib/types";
 import { DISTRICT_BY_ID } from "@/lib/districts";
+import { Glow } from "./Glow";
 
 interface Props {
   island: PlacedIsland;
@@ -55,10 +56,11 @@ export function Island({ island, dimmed, selected, onSelect, onHover }: Props) {
     const next = cur + (target - cur) * 0.12;
     group.current.scale.setScalar(next);
     if (crystal.current) {
-      crystal.current.rotation.y = t * 0.6;
-      const pulse = 0.7 + 0.3 * Math.sin(t * (1.5 + energy * 2) + phase);
+      crystal.current.rotation.y = t * 0.5;
+      // gentle, slow breathing — not a blink
+      const pulse = 0.85 + 0.15 * Math.sin(t * 0.9 + phase);
       (crystal.current.material as THREE.MeshStandardMaterial).emissiveIntensity =
-        (dimmed ? 0.3 : 1.1) * pulse * (0.6 + energy);
+        (dimmed ? 0.4 : 1.2) * pulse;
     }
   });
 
@@ -104,19 +106,21 @@ export function Island({ island, dimmed, selected, onSelect, onHover }: Props) {
           <meshStandardMaterial color={colors.rock} transparent opacity={opacity} flatShading />
         </mesh>
         {/* floating energy crystal */}
-        <mesh ref={crystal} position-y={(3.9 + seed * 0.4) * s}>
-          <octahedronGeometry args={[0.55 * s, 0]} />
-          <meshStandardMaterial
-            color={colors.crystal}
-            emissive={colors.crystal}
-            emissiveIntensity={1}
-            transparent
-            opacity={opacity}
-            flatShading
-            roughness={0.2}
-            metalness={0.1}
-          />
-        </mesh>
+        <group position-y={(3.9 + seed * 0.4) * s}>
+          <mesh ref={crystal}>
+            <octahedronGeometry args={[0.55 * s, 0]} />
+            <meshStandardMaterial
+              color={colors.crystal}
+              emissive={colors.crystal}
+              emissiveIntensity={1.2}
+              flatShading
+              roughness={0.2}
+              metalness={0.1}
+              toneMapped={false}
+            />
+          </mesh>
+          <Glow color={colors.crystal} size={2.6 * s} opacity={dimmed ? 0.12 : 0.55} />
+        </group>
 
         {/* glow halo on the water when selected/hovered */}
         {(selected || hovered) && (
