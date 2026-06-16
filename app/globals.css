@@ -261,3 +261,203 @@ body {
 .links a:hover {
   background: rgba(95, 225, 196, 0.28);
 }
+
+/* ---- docs corner island ---- */
+.docs-island {
+  position: fixed;
+  z-index: 12;
+  right: 22px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 10px 8px;
+  border-radius: 16px;
+  background: rgba(6, 24, 40, 0.55);
+  border: 1px solid rgba(63, 233, 255, 0.35);
+  backdrop-filter: blur(8px);
+  color: #eafdff;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+.docs-island:hover {
+  transform: translateY(-3px);
+  background: rgba(6, 24, 40, 0.78);
+  box-shadow: 0 6px 26px rgba(63, 233, 255, 0.35);
+}
+.docs-island span {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---- docs overlay ---- */
+.docs-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 5vh 16px;
+  background: rgba(2, 12, 22, 0.6);
+  backdrop-filter: blur(6px);
+  animation: fadein 0.2s ease;
+  overflow-y: auto;
+}
+@keyframes fadein {
+  from {
+    opacity: 0;
+  }
+}
+.docs-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  padding: 34px 38px 28px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(8, 30, 48, 0.96), rgba(5, 20, 34, 0.96));
+  border: 1px solid rgba(63, 233, 255, 0.3);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  animation: slideup 0.25s ease;
+}
+@keyframes slideup {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+.docs-hero {
+  text-align: center;
+  margin-bottom: 22px;
+}
+.docs-hero .ticker {
+  margin: 0;
+  font-size: 44px;
+}
+.docs-tagline {
+  margin: 6px 0 0;
+  font-size: 14px;
+  opacity: 0.75;
+}
+
+.docs-card {
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(120, 180, 220, 0.2);
+  margin-bottom: 26px;
+}
+.docs-card h3 {
+  margin: 0 0 12px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.fact-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.55;
+}
+.fact-value {
+  font-size: 14px;
+  font-weight: 600;
+}
+.ca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(63, 233, 255, 0.08);
+  border: 1px solid rgba(63, 233, 255, 0.25);
+  margin-bottom: 14px;
+}
+.ca-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.6;
+}
+.ca code {
+  flex: 1;
+  min-width: 120px;
+  font-size: 12.5px;
+  word-break: break-all;
+  color: #bdf3ff;
+}
+.ca button {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #3fe9ff;
+  background: rgba(63, 233, 255, 0.18);
+  color: #eafdff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ca button:hover {
+  background: rgba(63, 233, 255, 0.3);
+}
+.docs-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.docs-links a {
+  padding: 7px 14px;
+  border-radius: 9px;
+  background: rgba(95, 225, 196, 0.14);
+  border: 1px solid rgba(95, 225, 196, 0.5);
+  color: #eafdff;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.docs-links a:hover {
+  background: rgba(95, 225, 196, 0.26);
+}
+.docs-section {
+  margin-bottom: 22px;
+}
+.docs-section h2 {
+  font-size: 18px;
+  margin: 0 0 8px;
+  color: #9fe9ff;
+}
+.docs-section p {
+  font-size: 14px;
+  line-height: 1.65;
+  opacity: 0.86;
+  margin: 0 0 10px;
+}
+.docs-footer {
+  margin-top: 10px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(120, 180, 220, 0.15);
+  font-size: 12px;
+  opacity: 0.5;
+  text-align: center;
+}
+.docs-footer code,
+.docs-section code {
+  background: rgba(120, 180, 220, 0.15);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
