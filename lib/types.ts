@@ -8,32 +8,29 @@ export type DistrictId =
 export interface District {
   id: DistrictId;
   name: string;
-  /** hue used for the island + ocean accent, 0-360 */
+  /** hue used for the island + flow accent, 0-360 */
   hue: number;
   blurb: string;
 }
 
+/** An agent of $OCEAN. Each island is one capability that helps build the project. */
 export interface Island {
   id: string;
   name: string;
   description: string;
   district: DistrictId;
-  /** optional external link shown in the detail drawer */
+  /** how active this agent is, 0-1 — drives island size, glow and flow speed */
+  energy?: number;
+  /** optional in-project link (e.g. /agents/deep-research) */
   url?: string;
-  /** "owner/name" — used by scripts/fetch-github.mjs to enrich the entry */
-  repo?: string;
   tags?: string[];
-
-  // --- fields populated by scripts/fetch-github.mjs (optional) ---
-  stars?: number;
-  language?: string;
-  /** ISO date of last push, for the "living" pulse */
-  pushedAt?: string;
 }
 
-/** An island with its computed world position injected. */
+/** An island with its computed world position + per-island variation injected. */
 export interface PlacedIsland extends Island {
   position: [number, number, number];
-  /** visual radius derived from stars (or a default) */
+  /** visual radius */
   scale: number;
+  /** stable 0-1 random used for shape/rotation variation */
+  seed: number;
 }

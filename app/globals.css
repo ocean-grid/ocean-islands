@@ -49,7 +49,16 @@ body {
   font-size: 19px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+}
+.ticker {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: linear-gradient(90deg, #5fe1c4, #3fd2ff 60%, #8bb4ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 .dot {
   width: 9px;
@@ -192,6 +201,35 @@ body {
   font-size: 12.5px;
   opacity: 0.8;
 }
+.energy {
+  margin: 16px 0;
+}
+.energy-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+  margin-bottom: 5px;
+}
+.bar {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(120, 180, 220, 0.18);
+  overflow: hidden;
+}
+.fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+.feeds {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  opacity: 0.6;
+}
+
 .tags {
   display: flex;
   flex-wrap: wrap;

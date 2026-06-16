@@ -2,142 +2,97 @@
   {
     "id": "deep-research",
     "name": "Deep Research",
-    "description": "Fan-out web search across many sources, fact-check, and synthesize a cited report.",
+    "description": "Fans out across many sources, fact-checks, and returns cited briefings to the core.",
     "district": "research",
-    "repo": "langchain-ai/open_deep_research",
-    "tags": [
-      "search",
-      "rag",
-      "reports"
-    ],
-    "stars": 11720,
-    "language": "Python",
-    "pushedAt": "2026-06-07T21:35:57Z"
+    "energy": 0.9,
+    "tags": ["search", "synthesis", "reports"]
   },
   {
     "id": "scribe",
     "name": "Scribe",
-    "description": "Long-form writing and summarization isle for notes, docs, and articles.",
+    "description": "Turns raw findings into long-form writing, docs, and announcements.",
     "district": "research",
-    "tags": [
-      "writing",
-      "summary"
-    ]
+    "energy": 0.55,
+    "tags": ["writing", "summary"]
   },
   {
-    "id": "code-forge",
-    "name": "Code Forge",
-    "description": "Autonomous coding agent: edits files, runs the toolchain, opens PRs.",
+    "id": "navigator",
+    "name": "Navigator",
+    "description": "Scouts the open web and charts new territory worth exploring.",
+    "district": "research",
+    "energy": 0.5,
+    "tags": ["browsing", "discovery"]
+  },
+  {
+    "id": "forge",
+    "name": "Forge",
+    "description": "Writes and edits code, runs the toolchain, and ships changes into $OCEAN.",
     "district": "dev",
-    "repo": "All-Hands-AI/OpenHands",
-    "tags": [
-      "coding",
-      "agent"
-    ],
-    "stars": 77339,
-    "language": "Python",
-    "pushedAt": "2026-06-16T15:12:21Z"
+    "energy": 1.0,
+    "tags": ["coding", "build"]
   },
   {
-    "id": "test-cipher",
-    "name": "Test Cipher",
-    "description": "Generates and runs test suites, reports failures with repro steps.",
+    "id": "cipher",
+    "name": "Cipher",
+    "description": "Generates and runs tests, reproduces failures, and guards quality.",
     "district": "dev",
-    "tags": [
-      "testing",
-      "ci"
-    ]
+    "energy": 0.7,
+    "tags": ["testing", "ci"]
   },
   {
-    "id": "browser-pilot",
-    "name": "Browser Pilot",
-    "description": "Drives a real browser to automate web tasks and scrape dynamic pages.",
+    "id": "pilot",
+    "name": "Pilot",
+    "description": "Automates real browser tasks and integrations end to end.",
     "district": "dev",
-    "repo": "browser-use/browser-use",
-    "tags": [
-      "automation",
-      "browser"
-    ],
-    "stars": 99117,
-    "language": "Python",
-    "pushedAt": "2026-06-15T08:24:43Z"
+    "energy": 0.65,
+    "tags": ["automation", "ops"]
   },
   {
-    "id": "market-reef",
-    "name": "Market Reef",
-    "description": "Tracks tokens, on-chain flows, and wallet activity in real time.",
+    "id": "reef",
+    "name": "Reef",
+    "description": "Watches tokens, liquidity, and on-chain flows feeding $OCEAN markets.",
     "district": "crypto",
-    "tags": [
-      "onchain",
-      "markets"
-    ]
+    "energy": 0.8,
+    "tags": ["onchain", "markets"]
   },
   {
-    "id": "wallet-scout",
-    "name": "Wallet Scout",
-    "description": "Profiles a wallet: funding source, deployed contracts, holder graph.",
+    "id": "scout",
+    "name": "Scout",
+    "description": "Profiles wallets and contracts — funding, deploys, and holder graphs.",
     "district": "crypto",
-    "tags": [
-      "wallet",
-      "due-diligence"
-    ]
+    "energy": 0.6,
+    "tags": ["wallet", "diligence"]
   },
   {
-    "id": "town-square",
-    "name": "Town Square",
-    "description": "Posts, replies, and monitors social channels across platforms.",
+    "id": "harbor",
+    "name": "Harbor",
+    "description": "Posts, replies, and keeps $OCEAN present across social channels.",
     "district": "social",
-    "tags": [
-      "social",
-      "messaging"
-    ]
+    "energy": 0.7,
+    "tags": ["social", "presence"]
   },
   {
-    "id": "signal-buoy",
-    "name": "Signal Buoy",
-    "description": "Listens to Telegram/Discord feeds and surfaces what matters.",
+    "id": "buoy",
+    "name": "Buoy",
+    "description": "Listens to community feeds and surfaces signals that matter.",
     "district": "social",
-    "tags": [
-      "telegram",
-      "alerts"
-    ]
+    "energy": 0.5,
+    "tags": ["alerts", "listening"]
   },
   {
-    "id": "orchestrator",
-    "name": "Orchestrator",
-    "description": "The harbor master: routes goals to the right islands and merges results.",
+    "id": "tide",
+    "name": "Tide",
+    "description": "The harbor master — routes every goal to the right agents and merges results.",
     "district": "meta",
-    "repo": "microsoft/autogen",
-    "tags": [
-      "swarm",
-      "routing"
-    ],
-    "stars": 59006,
-    "language": "Python",
-    "pushedAt": "2026-04-15T11:59:09Z"
+    "energy": 0.95,
+    "tags": ["orchestration", "routing"]
   },
   {
-    "id": "memory-vault",
-    "name": "Memory Vault",
-    "description": "Persistent vector + relational memory shared across the archipelago.",
+    "id": "vault",
+    "name": "Vault",
+    "description": "Shared memory of $OCEAN — vectors and history every agent can draw on.",
     "district": "meta",
-    "repo": "mem0ai/mem0",
-    "tags": [
-      "memory",
-      "vectors"
-    ],
-    "stars": 58705,
-    "language": "Python",
-    "pushedAt": "2026-06-16T11:29:06Z"
-  },
-  {
-    "id": "skill-smith",
-    "name": "Skill Smith",
-    "description": "Auto-creates and refines reusable skills from past runs.",
-    "district": "meta",
-    "tags": [
-      "skills",
-      "self-improve"
-    ]
+    "energy": 0.85,
+    "tags": ["memory", "context"]
   }
 ]

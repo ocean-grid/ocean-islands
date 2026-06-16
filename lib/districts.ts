@@ -1,12 +1,12 @@
 import type { District, DistrictId } from "./types";
 
-/** The "archipelagos" — categories grouped into ocean regions. */
+/** The five currents of $OCEAN — each agent belongs to one. */
 export const DISTRICTS: District[] = [
-  { id: "research", name: "Research & Content", hue: 150, blurb: "Knowledge, writing, and discovery isles." },
-  { id: "dev", name: "Dev & Code", hue: 205, blurb: "Engineering, tooling, and automation atolls." },
-  { id: "crypto", name: "Crypto & Markets", hue: 45, blurb: "On-chain, trading, and market reef." },
-  { id: "social", name: "Social", hue: 320, blurb: "Communities, messaging, and presence." },
-  { id: "meta", name: "Productivity & Meta", hue: 265, blurb: "Orchestration, memory, and meta-skills." },
+  { id: "research", name: "Research", hue: 158, blurb: "Discovery, knowledge & content currents." },
+  { id: "dev", name: "Engineering", hue: 198, blurb: "Building, testing & automation reef." },
+  { id: "crypto", name: "Markets", hue: 44, blurb: "On-chain, trading & market tides." },
+  { id: "social", name: "Social", hue: 330, blurb: "Community, messaging & presence shores." },
+  { id: "meta", name: "Core", hue: 268, blurb: "Orchestration, memory & meta depths." },
 ];
 
 export const DISTRICT_BY_ID: Record<DistrictId, District> = Object.fromEntries(

@@ -1,10 +1,21 @@
 import type { Island, PlacedIsland, DistrictId } from "./types";
 import { DISTRICTS } from "./districts";
 
+/** stable 0..1 hash from a string id, for per-island variation */
+function hash01(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0) / 4294967295;
+}
+
 /**
- * Deterministically place every island in the ocean.
- * Each district owns an angular sector (an "archipelago"); islands within a
- * district spiral outward from that sector's centre so clusters stay readable.
+ * Deterministically place every agent-island around the central $OCEAN core.
+ * Each current (district) owns an angular sector; islands within it spiral
+ * outward (golden angle) so clusters read as archipelagos, leaving the centre
+ * clear for the core they all feed.
  */
 export function placeIslands(islands: Island[]): PlacedIsland[] {
   const order: DistrictId[] = DISTRICTS.map((d) => d.id);
@@ -15,29 +26,29 @@ export function placeIslands(islands: Island[]): PlacedIsland[] {
     byDistrict.get(isl.district)!.push(isl);
   }
 
-  const sectorCount = order.length;
-  const sectorSpan = (Math.PI * 2) / sectorCount;
+  const sectorSpan = (Math.PI * 2) / order.length;
   const placed: PlacedIsland[] = [];
 
   order.forEach((districtId, sectorIndex) => {
     const group = byDistrict.get(districtId) ?? [];
     const sectorCenter = sectorIndex * sectorSpan;
-    const baseRadius = 22;
+    const baseRadius = 28; // keep the middle clear for the core
 
     group.forEach((isl, i) => {
-      // golden-angle spiral within the sector for an organic archipelago
+      const seed = hash01(isl.id);
       const t = i + 1;
-      const radius = baseRadius + Math.sqrt(t) * 6;
+      const radius = baseRadius + Math.sqrt(t) * 7 + seed * 3;
       const angle =
-        sectorCenter + (((t * 2.399963) % sectorSpan) - sectorSpan / 2) * 0.8;
+        sectorCenter +
+        (((t * 2.399963) % sectorSpan) - sectorSpan / 2) * 0.75 +
+        (seed - 0.5) * 0.18;
       const x = Math.cos(angle) * radius;
       const z = Math.sin(angle) * radius;
 
-      const stars = isl.stars ?? 0;
-      // log scale so a 50k-star repo isn't 1000x a 50-star one
-      const scale = 1 + Math.min(2.5, Math.log10(stars + 10) - 1);
+      const energy = isl.energy ?? 0.5;
+      const scale = 0.85 + energy * 1.25;
 
-      placed.push({ ...isl, position: [x, 0, z], scale });
+      placed.push({ ...isl, position: [x, 0, z], scale, seed });
     });
   });
 
