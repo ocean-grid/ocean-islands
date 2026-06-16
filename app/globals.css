@@ -698,3 +698,96 @@ body {
 .agent-meta .when {
   opacity: 0.6;
 }
+
+/* ---- link-agent verification ---- */
+.req {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 10.5px;
+  color: #7df0d4;
+  opacity: 0.9;
+  margin-left: 6px;
+}
+.verify-row {
+  display: flex;
+  gap: 8px;
+}
+.verify-row input {
+  flex: 1;
+}
+.verify-row .w-btn {
+  white-space: nowrap;
+}
+.verified-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  margin-top: -4px;
+  border-radius: 11px;
+  background: rgba(95, 225, 196, 0.1);
+  border: 1px solid rgba(95, 225, 196, 0.45);
+}
+.verified-card img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.verified-card > div {
+  flex: 1;
+  min-width: 0;
+}
+.verified-card a {
+  color: #eafdff;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  word-break: break-all;
+}
+.vc-meta {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-top: 2px;
+}
+.vc-ok {
+  font-size: 11px;
+  font-weight: 700;
+  color: #7df0d4;
+  white-space: nowrap;
+}
+.field-error {
+  margin: -4px 0 0;
+  font-size: 12px;
+  color: #ff9b9b;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.field-ok {
+  margin: -4px 0 0;
+  font-size: 12px;
+  color: #7df0d4;
+  text-transform: none;
+  letter-spacing: 0;
+  word-break: break-all;
+}
+
+/* verified badge + avatar in the agents screen */
+.status.verified {
+  background: rgba(95, 225, 196, 0.18);
+  color: #7df0d4;
+  border: 1px solid rgba(95, 225, 196, 0.5);
+}
+.agent-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.agent-meta a {
+  color: #bdf3ff;
+  text-decoration: none;
+}
+.agent-meta a:hover {
+  text-decoration: underline;
+}

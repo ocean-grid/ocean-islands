@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { useWallet, shortAddress } from "@/lib/wallet";
+import type { AgentGithub } from "@/lib/wallet";
+import { verifyGithub, parseX } from "@/lib/verify";
 import { DISTRICTS, DISTRICT_BY_ID } from "@/lib/districts";
 import type { DistrictId } from "@/lib/types";
 
@@ -65,20 +67,75 @@ function LinkAgentModal({
   onClose: () => void;
   onLinked: () => void;
 }) {
-  const { address, connect, addAgent } = useWallet();
+  const { address, connect, signMessage, addAgent } = useWallet();
   const [name, setName] = useState("");
   const [district, setDistrict] = useState<DistrictId>("dev");
   const [endpoint, setEndpoint] = useState("");
 
+  const [githubInput, setGithubInput] = useState("");
+  const [github, setGithub] = useState<AgentGithub | null>(null);
+  const [ghChecking, setGhChecking] = useState(false);
+  const [ghError, setGhError] = useState<string | null>(null);
+
+  const [xInput, setXInput] = useState("");
+
+  const [signing, setSigning] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
   if (!open) return null;
 
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!name.trim()) return;
-    addAgent({ name, district, endpoint });
+  const x = parseX(xInput);
+  const ready = !!name.trim() && !!github && !!x && !!address;
+
+  const reset = () => {
     setName("");
     setEndpoint("");
-    onLinked();
+    setGithubInput("");
+    setGithub(null);
+    setGhError(null);
+    setXInput("");
+    setError(null);
+  };
+
+  const checkGithub = async () => {
+    setGhChecking(true);
+    setGhError(null);
+    setGithub(null);
+    try {
+      setGithub(await verifyGithub(githubInput));
+    } catch (e) {
+      setGhError(e instanceof Error ? e.message : "Verification failed.");
+    } finally {
+      setGhChecking(false);
+    }
+  };
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!ready || !github || !x || !address) return;
+    setSigning(true);
+    setError(null);
+    try {
+      const nonce = Date.now();
+      const message = [
+        "$OCEAN — Link agent",
+        `Agent: ${name.trim()}`,
+        `Current: ${district}`,
+        `GitHub: ${github.url}`,
+        `X: @${x.handle}`,
+        endpoint.trim() ? `Endpoint: ${endpoint.trim()}` : "Endpoint: —",
+        `Wallet: ${address}`,
+        `Nonce: ${nonce}`,
+      ].join("\n");
+      const signature = await signMessage(message);
+      addAgent({ name, district, endpoint, github, x, verified: true, signature });
+      reset();
+      onLinked();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Signature rejected.");
+    } finally {
+      setSigning(false);
+    }
   };
 
   return (
@@ -89,8 +146,8 @@ function LinkAgentModal({
         </button>
         <h2 className="modal-title">Link an agent to $OCEAN</h2>
         <p className="modal-sub">
-          Connecting an agent registers it to your wallet and plugs it into the ocean — shared
-          memory, routing and settlement.
+          Link your <b>GitHub</b> and <b>X</b>, then <b>sign with your wallet</b> to verify
+          ownership. No signature, no link.
         </p>
 
         {!address ? (
@@ -104,13 +161,9 @@ function LinkAgentModal({
           <form onSubmit={submit} className="link-form">
             <label>
               Agent name
-              <input
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="e.g. Forge"
-                autoFocus
-              />
+              <input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Forge" autoFocus />
             </label>
+
             <label>
               Current
               <select value={district} onChange={(e) => setDistrict(e.target.value as DistrictId)}>
@@ -121,20 +174,70 @@ function LinkAgentModal({
                 ))}
               </select>
             </label>
+
+            {/* GitHub — verified via API */}
+            <label>
+              GitHub <span className="req">required · verified</span>
+              <div className="verify-row">
+                <input
+                  value={githubInput}
+                  onChange={(e) => {
+                    setGithubInput(e.target.value);
+                    setGithub(null);
+                    setGhError(null);
+                  }}
+                  placeholder="owner/repo or username"
+                />
+                <button
+                  type="button"
+                  className="w-btn"
+                  onClick={checkGithub}
+                  disabled={ghChecking || !githubInput.trim()}
+                >
+                  {ghChecking ? "Checking…" : "Verify"}
+                </button>
+              </div>
+            </label>
+            {github && (
+              <div className="verified-card">
+                {github.avatar && <img src={github.avatar} alt="" />}
+                <div>
+                  <a href={github.url} target="_blank" rel="noreferrer">
+                    {github.label}
+                  </a>
+                  <div className="vc-meta">
+                    {github.kind === "repo" ? `repo · ${github.stars ?? 0}★${github.language ? " · " + github.language : ""}` : "user"}
+                  </div>
+                </div>
+                <span className="vc-ok">✓ verified</span>
+              </div>
+            )}
+            {ghError && <p className="field-error">{ghError}</p>}
+
+            {/* X — handle */}
+            <label>
+              X (Twitter) <span className="req">required</span>
+              <input value={xInput} onChange={(e) => setXInput(e.target.value)} placeholder="@handle or x.com/handle" />
+            </label>
+            {xInput.trim() !== "" && (
+              <p className={x ? "field-ok" : "field-error"}>
+                {x ? `→ ${x.url}` : "Invalid X handle."}
+              </p>
+            )}
+
             <label>
               Endpoint / handle <span className="opt">(optional)</span>
-              <input
-                value={endpoint}
-                onChange={(e) => setEndpoint(e.target.value)}
-                placeholder="https://api… or @handle"
-              />
+              <input value={endpoint} onChange={(e) => setEndpoint(e.target.value)} placeholder="https://api… (sets agent online)" />
             </label>
+
             <p className="form-note">
-              Wallet: <code>{shortAddress(address)}</code> · with an endpoint the agent links as{" "}
-              <b>online</b>, otherwise <b>pending</b>.
+              Signing as <code>{shortAddress(address)}</code>. Your wallet will pop up a message to
+              sign — that proves you own this agent link.
             </p>
-            <button type="submit" className="w-btn primary wide" disabled={!name.trim()}>
-              Link agent
+            {error && <p className="field-error">{error}</p>}
+
+            <button type="submit" className="w-btn primary wide" disabled={!ready || signing}>
+              {signing ? "Waiting for signature…" : "Verify & sign to link"}
             </button>
           </form>
         )}
@@ -193,19 +296,26 @@ function AgentsScreen({
               const d = DISTRICT_BY_ID[a.district];
               return (
                 <div className="agent-row" key={a.id}>
-                  <span
-                    className="agent-orb"
-                    style={{ background: `hsl(${d.hue},65%,58%)`, boxShadow: `0 0 12px hsl(${d.hue},65%,55%)` }}
-                  />
+                  {a.github.avatar ? (
+                    <img className="agent-avatar" src={a.github.avatar} alt="" />
+                  ) : (
+                    <span className="agent-orb" style={{ background: `hsl(${d.hue},65%,58%)` }} />
+                  )}
                   <div className="agent-info">
                     <div className="agent-name">
                       {a.name}
+                      {a.verified && <span className="status verified">✓ verified</span>}
                       <span className={`status ${a.status}`}>{a.status}</span>
                     </div>
                     <div className="agent-meta">
                       <span style={{ color: `hsl(${d.hue},65%,68%)` }}>{d.name}</span>
+                      <a href={a.github.url} target="_blank" rel="noreferrer">
+                        {a.github.label}
+                      </a>
+                      <a href={a.x.url} target="_blank" rel="noreferrer">
+                        @{a.x.handle}
+                      </a>
                       {a.endpoint && <span className="ep">{a.endpoint}</span>}
-                      <span className="when">{new Date(a.connectedAt).toLocaleDateString()}</span>
                     </div>
                   </div>
                   <button className="w-btn ghost" onClick={() => removeAgent(a.id)} title="Unlink">

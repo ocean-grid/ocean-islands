@@ -20,13 +20,36 @@ declare global {
   }
 }
 
+export interface AgentGithub {
+  kind: "repo" | "user";
+  label: string; // owner/repo or login
+  url: string;
+  avatar?: string;
+  stars?: number;
+  language?: string;
+}
+
 export interface ConnectedAgent {
   id: string;
   name: string;
   district: DistrictId;
   endpoint?: string;
+  github: AgentGithub;
+  x: { handle: string; url: string };
   status: "online" | "pending";
+  verified: boolean;
+  signature?: string;
   connectedAt: number;
+}
+
+export interface NewAgentInput {
+  name: string;
+  district: DistrictId;
+  endpoint?: string;
+  github: AgentGithub;
+  x: { handle: string; url: string };
+  verified: boolean;
+  signature?: string;
 }
 
 interface WalletContextValue {
@@ -35,8 +58,9 @@ interface WalletContextValue {
   error: string | null;
   connect: () => Promise<void>;
   disconnect: () => void;
+  signMessage: (message: string) => Promise<string>;
   agents: ConnectedAgent[];
-  addAgent: (a: { name: string; district: DistrictId; endpoint?: string }) => void;
+  addAgent: (a: NewAgentInput) => void;
   removeAgent: (id: string) => void;
 }
 
@@ -50,7 +74,6 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   const [error, setError] = useState<string | null>(null);
   const [agents, setAgents] = useState<ConnectedAgent[]>([]);
 
-  // restore an already-authorised session (no prompt) + react to account changes
   useEffect(() => {
     const eth = typeof window !== "undefined" ? window.ethereum : undefined;
     if (!eth) return;
@@ -70,7 +93,6 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
     return () => eth.removeListener?.("accountsChanged", onAccounts);
   }, []);
 
-  // load this wallet's linked agents whenever the address changes
   useEffect(() => {
     if (!address) {
       setAgents([]);
@@ -91,7 +113,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
         try {
           localStorage.setItem(keyFor(address), JSON.stringify(next));
         } catch {
-          /* storage full / blocked — ignore */
+          /* ignore */
         }
       }
     },
@@ -118,14 +140,33 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
 
   const disconnect = useCallback(() => setAddress(null), []);
 
+  const signMessage = useCallback(
+    async (message: string) => {
+      const eth = typeof window !== "undefined" ? window.ethereum : undefined;
+      if (!eth || !address) throw new Error("Wallet not connected.");
+      const hex =
+        "0x" +
+        Array.from(new TextEncoder().encode(message))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      const sig = (await eth.request({ method: "personal_sign", params: [hex, address] })) as string;
+      return sig;
+    },
+    [address]
+  );
+
   const addAgent = useCallback<WalletContextValue["addAgent"]>(
-    ({ name, district, endpoint }) => {
+    (input) => {
       const agent: ConnectedAgent = {
         id: `${Date.now().toString(36)}-${Math.floor(performance.now()).toString(36)}`,
-        name: name.trim(),
-        district,
-        endpoint: endpoint?.trim() || undefined,
-        status: endpoint?.trim() ? "online" : "pending",
+        name: input.name.trim(),
+        district: input.district,
+        endpoint: input.endpoint?.trim() || undefined,
+        github: input.github,
+        x: input.x,
+        status: input.endpoint?.trim() ? "online" : "pending",
+        verified: input.verified,
+        signature: input.signature,
         connectedAt: Date.now(),
       };
       persist([agent, ...agents]);
@@ -139,8 +180,18 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   );
 
   const value = useMemo(
-    () => ({ address, connecting, error, connect, disconnect, agents, addAgent, removeAgent }),
-    [address, connecting, error, connect, disconnect, agents, addAgent, removeAgent]
+    () => ({
+      address,
+      connecting,
+      error,
+      connect,
+      disconnect,
+      signMessage,
+      agents,
+      addAgent,
+      removeAgent,
+    }),
+    [address, connecting, error, connect, disconnect, signMessage, agents, addAgent, removeAgent]
   );
 
   return <WalletContext.Provider value={value}>{children}</WalletContext.Provider>;
