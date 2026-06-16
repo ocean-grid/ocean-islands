@@ -1,0 +1,143 @@
+[
+  {
+    "id": "deep-research",
+    "name": "Deep Research",
+    "description": "Fan-out web search across many sources, fact-check, and synthesize a cited report.",
+    "district": "research",
+    "repo": "langchain-ai/open_deep_research",
+    "tags": [
+      "search",
+      "rag",
+      "reports"
+    ],
+    "stars": 11720,
+    "language": "Python",
+    "pushedAt": "2026-06-07T21:35:57Z"
+  },
+  {
+    "id": "scribe",
+    "name": "Scribe",
+    "description": "Long-form writing and summarization isle for notes, docs, and articles.",
+    "district": "research",
+    "tags": [
+      "writing",
+      "summary"
+    ]
+  },
+  {
+    "id": "code-forge",
+    "name": "Code Forge",
+    "description": "Autonomous coding agent: edits files, runs the toolchain, opens PRs.",
+    "district": "dev",
+    "repo": "All-Hands-AI/OpenHands",
+    "tags": [
+      "coding",
+      "agent"
+    ],
+    "stars": 77339,
+    "language": "Python",
+    "pushedAt": "2026-06-16T15:12:21Z"
+  },
+  {
+    "id": "test-cipher",
+    "name": "Test Cipher",
+    "description": "Generates and runs test suites, reports failures with repro steps.",
+    "district": "dev",
+    "tags": [
+      "testing",
+      "ci"
+    ]
+  },
+  {
+    "id": "browser-pilot",
+    "name": "Browser Pilot",
+    "description": "Drives a real browser to automate web tasks and scrape dynamic pages.",
+    "district": "dev",
+    "repo": "browser-use/browser-use",
+    "tags": [
+      "automation",
+      "browser"
+    ],
+    "stars": 99117,
+    "language": "Python",
+    "pushedAt": "2026-06-15T08:24:43Z"
+  },
+  {
+    "id": "market-reef",
+    "name": "Market Reef",
+    "description": "Tracks tokens, on-chain flows, and wallet activity in real time.",
+    "district": "crypto",
+    "tags": [
+      "onchain",
+      "markets"
+    ]
+  },
+  {
+    "id": "wallet-scout",
+    "name": "Wallet Scout",
+    "description": "Profiles a wallet: funding source, deployed contracts, holder graph.",
+    "district": "crypto",
+    "tags": [
+      "wallet",
+      "due-diligence"
+    ]
+  },
+  {
+    "id": "town-square",
+    "name": "Town Square",
+    "description": "Posts, replies, and monitors social channels across platforms.",
+    "district": "social",
+    "tags": [
+      "social",
+      "messaging"
+    ]
+  },
+  {
+    "id": "signal-buoy",
+    "name": "Signal Buoy",
+    "description": "Listens to Telegram/Discord feeds and surfaces what matters.",
+    "district": "social",
+    "tags": [
+      "telegram",
+      "alerts"
+    ]
+  },
+  {
+    "id": "orchestrator",
+    "name": "Orchestrator",
+    "description": "The harbor master: routes goals to the right islands and merges results.",
+    "district": "meta",
+    "repo": "microsoft/autogen",
+    "tags": [
+      "swarm",
+      "routing"
+    ],
+    "stars": 59006,
+    "language": "Python",
+    "pushedAt": "2026-04-15T11:59:09Z"
+  },
+  {
+    "id": "memory-vault",
+    "name": "Memory Vault",
+    "description": "Persistent vector + relational memory shared across the archipelago.",
+    "district": "meta",
+    "repo": "mem0ai/mem0",
+    "tags": [
+      "memory",
+      "vectors"
+    ],
+    "stars": 58705,
+    "language": "Python",
+    "pushedAt": "2026-06-16T11:29:06Z"
+  },
+  {
+    "id": "skill-smith",
+    "name": "Skill Smith",
+    "description": "Auto-creates and refines reusable skills from past runs.",
+    "district": "meta",
+    "tags": [
+      "skills",
+      "self-improve"
+    ]
+  }
+]
