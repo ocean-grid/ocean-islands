@@ -16,6 +16,7 @@ export const DOCS = {
     links: {
       website: "https://your-domain.xyz",
       x: "https://x.com/your_handle",
+      github: "https://github.com/your-org",
       telegram: "https://t.me/your_group",
       chart: "", // dexscreener / chart link
     },

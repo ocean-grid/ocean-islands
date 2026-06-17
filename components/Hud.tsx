@@ -2,6 +2,7 @@
 
 import type { PlacedIsland, DistrictId } from "@/lib/types";
 import { DISTRICTS, DISTRICT_BY_ID } from "@/lib/districts";
+import { DOCS } from "@/lib/docs";
 
 interface HudProps {
   total: number;
@@ -65,18 +66,33 @@ export function DetailDrawer({ island, onClose }: DrawerProps) {
   if (!island) return null;
   const d = DISTRICT_BY_ID[island.district];
   const energyPct = Math.round((island.energy ?? 0.5) * 100);
+
+  // linked agents carry their own verified accounts; presets fall back to $OCEAN's
+  const githubUrl = island.github?.url ?? DOCS.token.links.github;
+  const githubLabel = island.github?.label ?? "$OCEAN on GitHub";
+  const xUrl = island.x?.url ?? DOCS.token.links.x;
+  const xLabel = island.x?.handle ? `@${island.x.handle}` : "$OCEAN on X";
+
   return (
     <div className="drawer">
       <button className="close" onClick={onClose}>
         ✕
       </button>
-      <div
-        className="badge"
-        style={{ background: `hsla(${d.hue},65%,45%,0.25)`, borderColor: `hsl(${d.hue},65%,58%)` }}
-      >
-        {d.name} current
+
+      <div className="drawer-head">
+        {island.github?.avatar && <img className="drawer-avatar" src={island.github.avatar} alt="" />}
+        <div>
+          <div
+            className="badge"
+            style={{ background: `hsla(${d.hue},65%,45%,0.25)`, borderColor: `hsl(${d.hue},65%,58%)` }}
+          >
+            {island.linked ? "Linked agent" : `${d.name} current`}
+            {island.verified && <span className="badge-verified"> · ✓ verified</span>}
+          </div>
+          <h2>{island.name}</h2>
+        </div>
       </div>
-      <h2>{island.name}</h2>
+
       <p>{island.description}</p>
 
       <div className="energy">
@@ -85,12 +101,39 @@ export function DetailDrawer({ island, onClose }: DrawerProps) {
           <span>{energyPct}%</span>
         </div>
         <div className="bar">
-          <div
-            className="fill"
-            style={{ width: `${energyPct}%`, background: `hsl(${d.hue},70%,58%)` }}
-          />
+          <div className="fill" style={{ width: `${energyPct}%`, background: `hsl(${d.hue},70%,58%)` }} />
         </div>
         <p className="feeds">↳ feeding the $OCEAN core</p>
+      </div>
+
+      {/* clickable identity / links */}
+      <div className="id-links">
+        <a className="id-link gh" href={githubUrl} target="_blank" rel="noreferrer">
+          <span className="id-ic">⌥</span>
+          <span className="id-text">
+            <b>GitHub</b>
+            <small>{githubLabel}</small>
+          </span>
+          <span className="id-go">↗</span>
+        </a>
+        <a className="id-link x" href={xUrl} target="_blank" rel="noreferrer">
+          <span className="id-ic">𝕏</span>
+          <span className="id-text">
+            <b>X</b>
+            <small>{xLabel}</small>
+          </span>
+          <span className="id-go">↗</span>
+        </a>
+        {island.endpoint && (
+          <a className="id-link ep" href={island.endpoint} target="_blank" rel="noreferrer">
+            <span className="id-ic">⇆</span>
+            <span className="id-text">
+              <b>Endpoint</b>
+              <small>{island.endpoint}</small>
+            </span>
+            <span className="id-go">↗</span>
+          </a>
+        )}
       </div>
 
       {island.tags && (
@@ -100,14 +143,6 @@ export function DetailDrawer({ island, onClose }: DrawerProps) {
               #{t}
             </span>
           ))}
-        </div>
-      )}
-
-      {island.url && (
-        <div className="links">
-          <a href={island.url} target="_blank" rel="noreferrer">
-            Open agent ↗
-          </a>
         </div>
       )}
     </div>

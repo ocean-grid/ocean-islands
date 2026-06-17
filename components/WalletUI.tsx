@@ -5,15 +5,20 @@ import { useWallet, shortAddress } from "@/lib/wallet";
 import { oauthConnect, oauthStatus, type OAuthResult } from "@/lib/oauth";
 import { DISTRICTS, DISTRICT_BY_ID } from "@/lib/districts";
 import type { DistrictId } from "@/lib/types";
+import { NetworkExplorer } from "./NetworkExplorer";
 
 export function WalletUI() {
   const { address, connecting, connect, disconnect, agents } = useWallet();
   const [linkOpen, setLinkOpen] = useState(false);
   const [screenOpen, setScreenOpen] = useState(false);
+  const [explorerOpen, setExplorerOpen] = useState(false);
 
   return (
     <>
       <div className="wallet-bar">
+        <button className="w-btn" onClick={() => setExplorerOpen(true)} title="Ocean network">
+          🌐 Network
+        </button>
         {!address ? (
           <button className="w-btn primary" onClick={connect} disabled={connecting}>
             {connecting ? "Connecting…" : "Connect Wallet"}
@@ -35,6 +40,8 @@ export function WalletUI() {
           </>
         )}
       </div>
+
+      <NetworkExplorer open={explorerOpen} onClose={() => setExplorerOpen(false)} />
 
       <LinkAgentModal
         open={linkOpen}

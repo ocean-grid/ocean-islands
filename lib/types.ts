@@ -26,6 +26,11 @@ export interface Island {
   tags?: string[];
   /** true for agents the user linked via wallet (new islands) */
   linked?: boolean;
+  /** populated for linked agents so the detail panel can show real links */
+  github?: { label: string; url: string; avatar?: string };
+  x?: { handle: string; url: string };
+  verified?: boolean;
+  endpoint?: string;
 }
 
 /** An island with its computed world position + per-island variation injected. */

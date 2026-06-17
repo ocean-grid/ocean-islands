@@ -42,6 +42,10 @@ function OceanApp() {
       url: a.github?.url,
       tags: a.endpoint ? ["online"] : ["pending"],
       linked: true,
+      github: a.github,
+      x: a.x,
+      verified: a.verified,
+      endpoint: a.endpoint,
     }));
     return placeConnected(asIslands);
   }, [agents]);
