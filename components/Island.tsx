@@ -122,6 +122,30 @@ export function Island({ island, dimmed, selected, onSelect, onHover }: Props) {
           <Glow color={colors.crystal} size={2.6 * s} opacity={dimmed ? 0.12 : 0.55} />
         </group>
 
+        {/* marker for user-linked agents (new islands) */}
+        {island.linked && (
+          <group>
+            <mesh position-y={0.14} rotation-x={-Math.PI / 2}>
+              <ringGeometry args={[3.5 * s, 3.9 * s, 40]} />
+              <meshBasicMaterial color="#5fe1c4" transparent opacity={0.5} side={THREE.DoubleSide} />
+            </mesh>
+            <mesh position={[1.0 * s, (4.7 + seed * 0.4) * s, 0]}>
+              <boxGeometry args={[0.06 * s, 1.4 * s, 0.06 * s]} />
+              <meshStandardMaterial color="#cfeaff" />
+            </mesh>
+            <mesh position={[1.36 * s, (5.2 + seed * 0.4) * s, 0]}>
+              <planeGeometry args={[0.7 * s, 0.45 * s]} />
+              <meshStandardMaterial
+                color="#5fe1c4"
+                emissive="#5fe1c4"
+                emissiveIntensity={0.6}
+                side={THREE.DoubleSide}
+                toneMapped={false}
+              />
+            </mesh>
+          </group>
+        )}
+
         {/* glow halo on the water when selected/hovered */}
         {(selected || hovered) && (
           <mesh position-y={0.12} rotation-x={-Math.PI / 2}>

@@ -54,3 +54,20 @@ export function placeIslands(islands: Island[]): PlacedIsland[] {
 
   return placed;
 }
+
+/**
+ * Place user-linked agents on an outer ring around the preset archipelago, so
+ * a freshly linked agent visibly surfaces as a new island farther out.
+ */
+export function placeConnected(islands: Island[]): PlacedIsland[] {
+  return islands.map((isl, i) => {
+    const seed = hash01(isl.id);
+    const golden = 2.399963;
+    const radius = 58 + Math.sqrt(i + 1) * 5 + seed * 4;
+    const angle = (i + 1) * golden + seed * 0.4;
+    const x = Math.cos(angle) * radius;
+    const z = Math.sin(angle) * radius;
+    const energy = isl.energy ?? 0.7;
+    return { ...isl, position: [x, 0, z], scale: 0.9 + energy * 1.1, seed };
+  });
+}

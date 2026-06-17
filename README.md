@@ -45,6 +45,27 @@ Everything is driven by [`data/islands.json`](data/islands.json). One entry = on
 islands outward (golden angle), leaving the middle clear for the core they feed.
 Deterministic — no positions stored in the data.
 
+## Connect wallet & link agents
+
+- **Connect Wallet** (top-right) uses an injected EVM wallet (MetaMask/Rabby/Coinbase).
+- **Link agent** opens a flow that requires **real GitHub + X OAuth** (prove you own the
+  accounts) and then a **wallet signature** binding them to the agent. No auth + signature → no link.
+- Linked agents surface as **new islands** on an outer ring and join the **network activity**.
+- **My agents** shows everything linked to the current wallet (stored per-address in localStorage).
+
+### OAuth setup (for real GitHub + X verification)
+
+Copy `.env.local.example` → `.env.local` and fill in:
+
+- **GitHub**: https://github.com/settings/developers → New OAuth App
+  - callback: `http://localhost:3000/api/oauth/github/callback`
+- **X (Twitter)**: https://developer.x.com → app with OAuth 2.0 (Web App / confidential)
+  - callback: `http://localhost:3000/api/oauth/x/callback`, scopes `users.read tweet.read`
+
+Restart `npm run dev` after editing. Until configured, the connect buttons show
+"not configured". The agent-to-agent **code network** (links + travelling packets + the
+activity feed) is a live simulation built from the active agents.
+
 ## Deploy
 
 Push to GitHub and import the repo on [Vercel](https://vercel.com) (zero config for Next.js).

@@ -791,3 +791,75 @@ body {
 .agent-meta a:hover {
   text-decoration: underline;
 }
+
+/* ---- oauth buttons + activity feed ---- */
+.w-btn.oauth {
+  width: 100%;
+  justify-content: center;
+}
+.cfg-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  color: #f0cf8b;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.bottomcenter {
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.feed {
+  left: 18px;
+  bottom: 18px;
+  width: 286px;
+  padding: 12px 14px;
+}
+.feed-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+  margin-bottom: 9px;
+}
+.feed-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #5fe1c4;
+  box-shadow: 0 0 10px #5fe1c4;
+  animation: pulse 2s infinite;
+}
+.feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.feed-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  animation: feedin 0.3s ease;
+}
+@keyframes feedin {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+.feed-row .arrow {
+  opacity: 0.45;
+}
+.feed-action {
+  margin-left: auto;
+  font-weight: 500;
+  opacity: 0.62;
+  font-variant-numeric: tabular-nums;
+}

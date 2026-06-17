@@ -9,6 +9,7 @@ import { Ocean } from "./Ocean";
 import { Island } from "./Island";
 import { Core } from "./Core";
 import { Flows } from "./Flows";
+import { Network } from "./Network";
 
 interface Props {
   islands: PlacedIsland[];
@@ -70,6 +71,7 @@ export function Scene({ islands, activeDistrict, query, selectedId, onSelect }: 
       </Float>
 
       <Flows islands={islands} isActive={isActive} highlightId={hovered ?? selectedId} />
+      <Network islands={islands} />
 
       {islands.map((isl) => (
         <Island

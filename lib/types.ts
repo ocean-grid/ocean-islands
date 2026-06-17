@@ -24,6 +24,8 @@ export interface Island {
   /** optional in-project link (e.g. /agents/deep-research) */
   url?: string;
   tags?: string[];
+  /** true for agents the user linked via wallet (new islands) */
+  linked?: boolean;
 }
 
 /** An island with its computed world position + per-island variation injected. */

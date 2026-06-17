@@ -49,7 +49,7 @@ export function Hud({ total, query, setQuery, activeDistrict, setActiveDistrict 
         </div>
       </div>
 
-      <div className="panel hint bottomleft">
+      <div className="panel hint bottomcenter">
         drag to orbit · scroll to zoom · click an agent-island
       </div>
     </>
