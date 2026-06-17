@@ -1108,3 +1108,9 @@ body {
   margin-top: 2px;
   font-variant-numeric: tabular-nums;
 }
+
+.agent-orb.big {
+  width: 38px;
+  height: 38px;
+  box-shadow: 0 0 14px currentColor;
+}

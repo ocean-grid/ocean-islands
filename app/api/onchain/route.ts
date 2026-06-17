@@ -4,10 +4,11 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const RPCS = [
-  "https://ethereum-rpc.publicnode.com",
-  "https://eth.llamarpc.com",
-  "https://cloudflare-eth.com",
+  "https://mainnet.base.org",
+  "https://base-rpc.publicnode.com",
+  "https://base.llamarpc.com",
 ];
+const EXPLORER = "https://basescan.org";
 
 // a few common 4-byte selectors -> neutral operation names (no token wording)
 const OPS: Record<string, string> = {
@@ -70,7 +71,8 @@ export async function GET() {
       return NextResponse.json({
         block: parseInt(block.number, 16),
         time: parseInt(block.timestamp, 16),
-        chain: "ethereum",
+        chain: "base",
+        explorer: EXPLORER,
         txs,
       });
     } catch (e) {
