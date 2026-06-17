@@ -311,7 +311,7 @@ function AgentsScreen({
               const d = DISTRICT_BY_ID[a.district];
               return (
                 <div className="agent-row" key={a.id}>
-                  {a.github.avatar ? (
+                  {a.github?.avatar ? (
                     <img className="agent-avatar" src={a.github.avatar} alt="" />
                   ) : (
                     <span className="agent-orb" style={{ background: `hsl(${d.hue},65%,58%)` }} />
@@ -324,12 +324,16 @@ function AgentsScreen({
                     </div>
                     <div className="agent-meta">
                       <span style={{ color: `hsl(${d.hue},65%,68%)` }}>{d.name}</span>
-                      <a href={a.github.url} target="_blank" rel="noreferrer">
-                        {a.github.label}
-                      </a>
-                      <a href={a.x.url} target="_blank" rel="noreferrer">
-                        @{a.x.handle}
-                      </a>
+                      {a.github?.url && (
+                        <a href={a.github.url} target="_blank" rel="noreferrer">
+                          {a.github.label}
+                        </a>
+                      )}
+                      {a.x?.handle && (
+                        <a href={a.x.url} target="_blank" rel="noreferrer">
+                          @{a.x.handle}
+                        </a>
+                      )}
                       {a.endpoint && <span className="ep">{a.endpoint}</span>}
                     </div>
                   </div>

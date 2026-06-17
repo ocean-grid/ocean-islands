@@ -34,10 +34,12 @@ function OceanApp() {
     const asIslands: Island[] = agents.map((a) => ({
       id: a.id,
       name: a.name,
-      description: `Linked agent · ${a.github.label} · @${a.x.handle}`,
+      description: ["Linked agent", a.github?.label, a.x?.handle ? `@${a.x.handle}` : null]
+        .filter(Boolean)
+        .join(" · "),
       district: a.district,
       energy: 0.75,
-      url: a.github.url,
+      url: a.github?.url,
       tags: a.endpoint ? ["online"] : ["pending"],
       linked: true,
     }));
