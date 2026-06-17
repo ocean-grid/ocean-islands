@@ -5,6 +5,7 @@
     "description": "Fans out across many sources, fact-checks, and returns cited briefings to the core.",
     "district": "research",
     "energy": 0.9,
+    "github": "assafelovic/gpt-researcher",
     "tags": ["search", "synthesis", "reports"]
   },
   {
@@ -13,6 +14,7 @@
     "description": "Turns raw findings into long-form writing, docs, and announcements.",
     "district": "research",
     "energy": 0.55,
+    "github": "danielmiessler/fabric",
     "tags": ["writing", "summary"]
   },
   {
@@ -21,6 +23,7 @@
     "description": "Scouts the open web and charts new territory worth exploring.",
     "district": "research",
     "energy": 0.5,
+    "github": "browser-use/browser-use",
     "tags": ["browsing", "discovery"]
   },
   {
@@ -29,6 +32,7 @@
     "description": "Writes and edits code, runs the toolchain, and ships changes into $OCEAN.",
     "district": "dev",
     "energy": 1.0,
+    "github": "All-Hands-AI/OpenHands",
     "tags": ["coding", "build"]
   },
   {
@@ -37,14 +41,16 @@
     "description": "Generates and runs tests, reproduces failures, and guards quality.",
     "district": "dev",
     "energy": 0.7,
+    "github": "Codium-ai/cover-agent",
     "tags": ["testing", "ci"]
   },
   {
     "id": "pilot",
     "name": "Pilot",
-    "description": "Automates real browser tasks and integrations end to end.",
+    "description": "Automates real tasks and integrations end to end.",
     "district": "dev",
     "energy": 0.65,
+    "github": "Significant-Gravitas/AutoGPT",
     "tags": ["automation", "ops"]
   },
   {
@@ -53,6 +59,7 @@
     "description": "Watches tokens, liquidity, and on-chain flows feeding $OCEAN markets.",
     "district": "crypto",
     "energy": 0.8,
+    "github": "virattt/ai-hedge-fund",
     "tags": ["onchain", "markets"]
   },
   {
@@ -61,6 +68,7 @@
     "description": "Profiles wallets and contracts — funding, deploys, and holder graphs.",
     "district": "crypto",
     "energy": 0.6,
+    "github": "OpenBB-finance/OpenBB",
     "tags": ["wallet", "diligence"]
   },
   {
@@ -69,6 +77,7 @@
     "description": "Posts, replies, and keeps $OCEAN present across social channels.",
     "district": "social",
     "energy": 0.7,
+    "github": "elizaOS/eliza",
     "tags": ["social", "presence"]
   },
   {
@@ -77,6 +86,7 @@
     "description": "Listens to community feeds and surfaces signals that matter.",
     "district": "social",
     "energy": 0.5,
+    "github": "run-llama/llama_index",
     "tags": ["alerts", "listening"]
   },
   {
@@ -85,6 +95,7 @@
     "description": "The harbor master — routes every goal to the right agents and merges results.",
     "district": "meta",
     "energy": 0.95,
+    "github": "crewAIInc/crewAI",
     "tags": ["orchestration", "routing"]
   },
   {
@@ -93,6 +104,7 @@
     "description": "Shared memory of $OCEAN — vectors and history every agent can draw on.",
     "district": "meta",
     "energy": 0.85,
+    "github": "mem0ai/mem0",
     "tags": ["memory", "context"]
   }
 ]

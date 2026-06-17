@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
-import islandsData from "@/data/islands.json";
+import rawIslands from "@/data/islands.json";
 import type { Island, PlacedIsland, DistrictId } from "@/lib/types";
 import { placeIslands, placeConnected } from "@/lib/layout";
 import { DISTRICT_BY_ID } from "@/lib/districts";
@@ -26,9 +26,27 @@ export default function Page() {
   );
 }
 
+const SEED_AGENTS: Island[] = (rawIslands as unknown as Island[]).map((a) => ({
+  ...a,
+  github: undefined,
+  x: undefined,
+}));
+
 function OceanApp() {
   const { agents } = useWallet();
-  const presets = useMemo(() => placeIslands(islandsData as Island[]), []);
+
+  // preset agents enriched with real GitHub + X (from each repo's owner profile)
+  const [presetAgents, setPresetAgents] = useState<Island[]>(SEED_AGENTS);
+  useEffect(() => {
+    fetch("/api/agents")
+      .then((r) => r.json())
+      .then((j) => {
+        if (j.agents) setPresetAgents(j.agents as Island[]);
+      })
+      .catch(() => {});
+  }, []);
+
+  const presets = useMemo(() => placeIslands(presetAgents), [presetAgents]);
 
   const connected = useMemo<PlacedIsland[]>(() => {
     const asIslands: Island[] = agents.map((a) => ({
@@ -78,7 +96,7 @@ function OceanApp() {
         activeDistrict={activeDistrict}
         setActiveDistrict={setActiveDistrict}
       />
-      <WalletUI />
+      <WalletUI presetAgents={presetAgents} />
       <ActivityFeed agents={feedAgents} />
       <DetailDrawer island={selected} onClose={() => setSelected(null)} />
       <DocsButton onClick={() => setDocsOpen(true)} />

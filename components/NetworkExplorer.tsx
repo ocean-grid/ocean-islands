@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useWallet } from "@/lib/wallet";
-import islandsData from "@/data/islands.json";
 import type { Island, DistrictId } from "@/lib/types";
 import { DISTRICT_BY_ID } from "@/lib/districts";
 import { DOCS } from "@/lib/docs";
@@ -37,23 +36,32 @@ interface ChainData {
 const shortHash = (h: string) => `${h.slice(0, 10)}…${h.slice(-6)}`;
 const shortAddr = (a: string) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 
-export function NetworkExplorer({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function NetworkExplorer({
+  open,
+  onClose,
+  presetAgents,
+}: {
+  open: boolean;
+  onClose: () => void;
+  presetAgents: Island[];
+}) {
   const { agents: mine } = useWallet();
   const [data, setData] = useState<ChainData | null>(null);
   const [loading, setLoading] = useState(false);
 
-  // SAME agents as the map: presets (islands.json) + the wallet's linked agents
+  // SAME agents as the map: presets (enriched) + the wallet's linked agents
   const agents = useMemo<NetAgent[]>(() => {
-    const presets: NetAgent[] = (islandsData as Island[]).map((i) => {
+    const presets: NetAgent[] = presetAgents.map((i) => {
       const d = DISTRICT_BY_ID[i.district];
       return {
         key: i.id,
         name: i.name,
         district: i.district,
         hue: d.hue,
-        githubUrl: DOCS.token.links.github,
-        githubLabel: "$OCEAN",
-        xUrl: DOCS.token.links.x,
+        githubUrl: i.github?.url ?? DOCS.token.links.github,
+        githubLabel: i.github?.label ?? "$OCEAN",
+        xUrl: i.x?.url ?? DOCS.token.links.x,
+        avatar: i.github?.avatar,
         status: "online",
       };
     });
@@ -72,7 +80,7 @@ export function NetworkExplorer({ open, onClose }: { open: boolean; onClose: () 
       };
     });
     return [...linked, ...presets];
-  }, [mine]);
+  }, [mine, presetAgents]);
 
   useEffect(() => {
     if (!open) return;

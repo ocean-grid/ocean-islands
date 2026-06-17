@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 import { useWallet, shortAddress } from "@/lib/wallet";
 import { oauthConnect, oauthStatus, type OAuthResult } from "@/lib/oauth";
 import { DISTRICTS, DISTRICT_BY_ID } from "@/lib/districts";
-import type { DistrictId } from "@/lib/types";
+import type { DistrictId, Island } from "@/lib/types";
 import { NetworkExplorer } from "./NetworkExplorer";
 
-export function WalletUI() {
+export function WalletUI({ presetAgents }: { presetAgents: Island[] }) {
   const { address, connecting, connect, disconnect, agents } = useWallet();
   const [linkOpen, setLinkOpen] = useState(false);
   const [screenOpen, setScreenOpen] = useState(false);
@@ -41,7 +41,7 @@ export function WalletUI() {
         )}
       </div>
 
-      <NetworkExplorer open={explorerOpen} onClose={() => setExplorerOpen(false)} />
+      <NetworkExplorer open={explorerOpen} onClose={() => setExplorerOpen(false)} presetAgents={presetAgents} />
 
       <LinkAgentModal
         open={linkOpen}
