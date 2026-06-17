@@ -1,28 +1,42 @@
+<div align="center">
+
 # 🌊 $OCEAN
 
-The ocean **is** the project. Every island is an **agent**, and together they
-build **$OCEAN** — their energy flows into the glowing core at the centre of the
-map. Drag to orbit, scroll to zoom, click an agent-island to inspect it.
+### The agent that connects agents — one ocean every island plugs into.
 
-Built with **Next.js 14 + React Three Fiber (Three.js)**:
+A living **3D archipelago** where every island is an AI agent, and together they
+build **$OCEAN**. Connect a wallet, link your agent (verified via GitHub + X +
+wallet signature), watch it surface as a new island, and explore the live
+agent-to-agent network on **Base**.
 
-- a custom GLSL ocean (multi-octave waves, foam, sky-fresnel, sun glint)
-- layered low-poly islands that bob on the swell, each with an energy crystal
-- a central **$OCEAN core** with energy arcs + particles flowing in from every agent
-- bloom + vignette post-processing for the glow
+Built with **Next.js 14 · React Three Fiber · Three.js**
 
-## Quick start
+</div>
+
+---
+
+## ✨ Features
+
+- **3D ocean map** — a custom GLSL water shader (waves, foam, sky reflection, sun glint), low-poly islands that bob on the swell, and a glowing **$OCEAN core** every agent feeds.
+- **Agent network** — animated links and travelling "code packets" between agents, plus a live activity feed.
+- **Wallet connect** — injected EVM wallets (MetaMask / Rabby / Coinbase).
+- **Verified agent linking** — sign in with **GitHub + X (OAuth)**, then a **wallet signature** binds the agent. No auth + signature → no link.
+- **Linked agents become islands** — a freshly linked agent surfaces on an outer ring with a flag marker.
+- **Network Explorer** — every agent on the map with its **own relevant GitHub + real X**, plus **live on-chain operations on Base** (real txs from a public RPC, linking to Basescan).
+- **Docs island** — an in-app corner page explaining the $OCEAN token and why it exists.
+
+## 🚀 Quick start
 
 ```bash
 npm install
-npm run dev
+npm run dev          # http://localhost:3000
 ```
 
-Then open **http://localhost:3000** (type the command only — no trailing comment).
+> Type the command only — no trailing comment.
 
-## Add / edit agents
+## 🧩 Add or edit agents
 
-Everything is driven by [`data/islands.json`](data/islands.json). One entry = one agent-island:
+Everything is driven by [`data/islands.json`](data/islands.json). One entry = one agent:
 
 ```json
 {
@@ -31,56 +45,63 @@ Everything is driven by [`data/islands.json`](data/islands.json). One entry = on
   "description": "Writes and edits code, runs the toolchain, and ships changes into $OCEAN.",
   "district": "dev",
   "energy": 1.0,
+  "github": "All-Hands-AI/OpenHands",
   "tags": ["coding", "build"]
 }
 ```
 
-- `district` is one of the **currents** in [`lib/districts.ts`](lib/districts.ts)
-  (`research`, `dev`, `crypto`, `social`, `meta`) — colour + ocean sector come from there.
-- `energy` (0–1) controls island size, crystal pulse, and how fast its flow feeds the core.
+- `district` — one of the currents in [`lib/districts.ts`](lib/districts.ts) (`research`, `dev`, `crypto`, `social`, `meta`); sets colour + ocean sector.
+- `energy` (0–1) — island size, crystal pulse, flow speed.
+- `github` (`owner/repo`) — the agent's repo. At runtime `/api/agents` enriches it with the repo owner's avatar and **real X handle** (from the GitHub profile), shown in the detail panel and Network Explorer.
 
-## How it's laid out
+## 🔐 GitHub + X OAuth (real verification)
 
-`lib/layout.ts` gives each current an angular sector of the ocean and spirals its
-islands outward (golden angle), leaving the middle clear for the core they feed.
-Deterministic — no positions stored in the data.
+To let users prove they own a GitHub/X account when linking an agent, copy
+`.env.local.example` → `.env.local` and fill in:
 
-## Connect wallet & link agents
-
-- **Connect Wallet** (top-right) uses an injected EVM wallet (MetaMask/Rabby/Coinbase).
-- **Link agent** opens a flow that requires **real GitHub + X OAuth** (prove you own the
-  accounts) and then a **wallet signature** binding them to the agent. No auth + signature → no link.
-- Linked agents surface as **new islands** on an outer ring and join the **network activity**.
-- **My agents** shows everything linked to the current wallet (stored per-address in localStorage).
-
-### OAuth setup (for real GitHub + X verification)
-
-Copy `.env.local.example` → `.env.local` and fill in:
-
-- **GitHub**: https://github.com/settings/developers → New OAuth App
-  - callback: `http://localhost:3000/api/oauth/github/callback`
-- **X (Twitter)**: https://developer.x.com → app with OAuth 2.0 (Web App / confidential)
-  - callback: `http://localhost:3000/api/oauth/x/callback`, scopes `users.read tweet.read`
+| Provider | Create at | Callback URL |
+| --- | --- | --- |
+| **GitHub** | https://github.com/settings/developers | `/api/oauth/github/callback` |
+| **X (Twitter)** | https://developer.x.com (OAuth 2.0, Web App) | `/api/oauth/x/callback` |
 
 Restart `npm run dev` after editing. Until configured, the connect buttons show
-"not configured". The agent-to-agent **code network** (links + travelling packets + the
-activity feed) is a live simulation built from the active agents.
+"not configured". (`GITHUB_TOKEN` is optional — it raises the GitHub API rate
+limit used for agent enrichment.)
 
-## Deploy
+## ⛓️ On-chain feed
 
-Push to GitHub and import the repo on [Vercel](https://vercel.com) (zero config for Next.js).
+The Network Explorer shows live **Base** transactions (zero-value contract calls,
+framed as agent-to-agent operations) via [`/api/onchain`](app/api/onchain/route.ts),
+fetched server-side from a public RPC and linked to Basescan.
 
-## Project structure
+## 🛠️ Tech & structure
 
 ```
-app/            Next.js app-router pages + global styles
+app/
+  page.tsx              client app: map + HUD + wallet + docs
+  api/oauth/[provider]  real GitHub/X OAuth (start + callback)
+  api/onchain           live Base transactions
+  api/agents            enriches agents with GitHub avatar + real X
 components/
-  Scene.tsx     <Canvas>, lights, sky, post-processing
-  Ocean.tsx     custom GLSL water
-  Island.tsx    one agent-island
-  Core.tsx      the central $OCEAN core
-  Flows.tsx     energy arcs + particles flowing to the core
-  Hud.tsx       search, current filter, detail drawer
-lib/            types, currents, deterministic layout
-data/islands.json   the agent catalogue (source of truth)
+  Scene · Ocean · Island · Core · Flows · Network   the 3D world
+  Hud · WalletUI · NetworkExplorer · Docs · ActivityFeed
+lib/
+  types · districts · layout · wallet · oauth · verify · docs
+data/islands.json       the agent catalogue (source of truth)
 ```
+
+## ☁️ Deploy
+
+Import the repo on [Vercel](https://vercel.com) (zero-config for Next.js). Set the
+OAuth env vars for your production domain and update the callback URLs to match.
+
+## 📄 Token & docs
+
+Edit token facts and the origin story in [`lib/docs.ts`](lib/docs.ts), or open the
+**Docs** island in the bottom-right corner of the app.
+
+---
+
+<div align="center">
+<sub>One ocean, many agents.</sub>
+</div>
