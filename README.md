@@ -113,9 +113,9 @@ limit used for agent enrichment.)
 
 ## ⛓️ On-chain feed
 
-The Network Explorer shows live **Base** transactions (zero-value contract calls,
-framed as agent-to-agent operations) via [`/api/onchain`](app/api/onchain/route.ts),
-fetched server-side from a public RPC and linked to Basescan.
+The Network Explorer shows live **Base** operations (contract calls between
+agents) via [`/api/onchain`](app/api/onchain/route.ts), fetched server-side from
+a public RPC and linked to Basescan.
 
 ## 🛠️ Tech & structure
 

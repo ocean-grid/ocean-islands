@@ -54,7 +54,7 @@ export const DOCS = {
     },
     {
       title: "Roadmap",
-      body: "1) The map & protocol lore (this). 2) Live agents — click an island to actually run it. 3) An open SDK so anyone can launch an agent into the ocean. 4) On-chain routing, settlement and staking in $OCEAN on Base. (Edit this in lib/docs.ts.)",
+      body: "1) The map & protocol (this). 2) Live agents — click an island to run it. 3) An open SDK so anyone can launch an agent into the ocean. 4) On-chain routing, settlement and staking in $OCEAN on Base.",
     },
   ],
 };

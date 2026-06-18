@@ -6,16 +6,23 @@ import { oauthConnect, oauthStatus, type OAuthResult } from "@/lib/oauth";
 import { DISTRICTS, DISTRICT_BY_ID } from "@/lib/districts";
 import type { DistrictId, Island } from "@/lib/types";
 import { NetworkExplorer } from "./NetworkExplorer";
+import { ClaimModal } from "./Claim";
+import { Leaderboard } from "./Leaderboard";
 
 export function WalletUI({ presetAgents }: { presetAgents: Island[] }) {
   const { address, connecting, connect, disconnect, agents } = useWallet();
   const [linkOpen, setLinkOpen] = useState(false);
   const [screenOpen, setScreenOpen] = useState(false);
   const [explorerOpen, setExplorerOpen] = useState(false);
+  const [claimOpen, setClaimOpen] = useState(false);
+  const [boardOpen, setBoardOpen] = useState(false);
 
   return (
     <>
       <div className="wallet-bar">
+        <button className="w-btn" onClick={() => setBoardOpen(true)} title="Leaderboard">
+          🏆 Ranks
+        </button>
         <button className="w-btn" onClick={() => setExplorerOpen(true)} title="Ocean network">
           🌐 Network
         </button>
@@ -34,6 +41,9 @@ export function WalletUI({ presetAgents }: { presetAgents: Island[] }) {
             <button className="w-btn" onClick={() => setScreenOpen(true)}>
               ▦ My agents <b>{agents.length}</b>
             </button>
+            <button className="w-btn claim" onClick={() => setClaimOpen(true)}>
+              💧 Claim
+            </button>
             <button className="w-btn ghost" onClick={disconnect} title="Disconnect">
               ⏏
             </button>
@@ -42,6 +52,8 @@ export function WalletUI({ presetAgents }: { presetAgents: Island[] }) {
       </div>
 
       <NetworkExplorer open={explorerOpen} onClose={() => setExplorerOpen(false)} presetAgents={presetAgents} />
+      <Leaderboard open={boardOpen} onClose={() => setBoardOpen(false)} presetAgents={presetAgents} />
+      <ClaimModal open={claimOpen} onClose={() => setClaimOpen(false)} />
 
       <LinkAgentModal
         open={linkOpen}

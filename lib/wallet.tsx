@@ -62,17 +62,23 @@ interface WalletContextValue {
   agents: ConnectedAgent[];
   addAgent: (a: NewAgentInput) => void;
   removeAgent: (id: string) => void;
+  claimedTotal: number;
+  lastClaimAt: number;
+  recordClaim: (amount: number) => void;
 }
 
 const WalletContext = createContext<WalletContextValue | null>(null);
 
 const keyFor = (addr: string) => `ocean:agents:${addr.toLowerCase()}`;
+const claimKeyFor = (addr: string) => `ocean:claim:${addr.toLowerCase()}`;
 
 export function WalletProvider({ children }: { children: React.ReactNode }) {
   const [address, setAddress] = useState<string | null>(null);
   const [connecting, setConnecting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [agents, setAgents] = useState<ConnectedAgent[]>([]);
+  const [claimedTotal, setClaimedTotal] = useState(0);
+  const [lastClaimAt, setLastClaimAt] = useState(0);
 
   useEffect(() => {
     const eth = typeof window !== "undefined" ? window.ethereum : undefined;
@@ -96,6 +102,8 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!address) {
       setAgents([]);
+      setClaimedTotal(0);
+      setLastClaimAt(0);
       return;
     }
     try {
@@ -104,7 +112,33 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
     } catch {
       setAgents([]);
     }
+    try {
+      const raw = localStorage.getItem(claimKeyFor(address));
+      const c = raw ? JSON.parse(raw) : { claimedTotal: 0, lastClaimAt: 0 };
+      setClaimedTotal(c.claimedTotal || 0);
+      setLastClaimAt(c.lastClaimAt || 0);
+    } catch {
+      setClaimedTotal(0);
+      setLastClaimAt(0);
+    }
   }, [address]);
+
+  const recordClaim = useCallback(
+    (amount: number) => {
+      const total = claimedTotal + amount;
+      const at = Date.now();
+      setClaimedTotal(total);
+      setLastClaimAt(at);
+      if (address) {
+        try {
+          localStorage.setItem(claimKeyFor(address), JSON.stringify({ claimedTotal: total, lastClaimAt: at }));
+        } catch {
+          /* ignore */
+        }
+      }
+    },
+    [address, claimedTotal]
+  );
 
   const persist = useCallback(
     (next: ConnectedAgent[]) => {
@@ -190,8 +224,24 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
       agents,
       addAgent,
       removeAgent,
+      claimedTotal,
+      lastClaimAt,
+      recordClaim,
     }),
-    [address, connecting, error, connect, disconnect, signMessage, agents, addAgent, removeAgent]
+    [
+      address,
+      connecting,
+      error,
+      connect,
+      disconnect,
+      signMessage,
+      agents,
+      addAgent,
+      removeAgent,
+      claimedTotal,
+      lastClaimAt,
+      recordClaim,
+    ]
   );
 
   return <WalletContext.Provider value={value}>{children}</WalletContext.Provider>;

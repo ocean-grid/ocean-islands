@@ -23,8 +23,8 @@ function glowTexture(): THREE.CanvasTexture {
 }
 
 /**
- * Additive glow halo — fakes a bloom-style bleed around emissive elements
- * without any post-processing (which was causing full-screen flicker).
+ * Additive glow halo — a bloom-style bleed around emissive elements, done
+ * without post-processing.
  */
 export function Glow({
   color,

@@ -24,7 +24,7 @@ export async function GET() {
 
   const agents = await Promise.all(
     (roster as RawAgent[]).map(async (a) => {
-      let github: { label: string; url: string; avatar?: string } | undefined;
+      let github: { label: string; url: string; avatar?: string; followers?: number } | undefined;
       let x: { handle: string; url: string } | undefined;
 
       if (a.github) {
@@ -38,6 +38,7 @@ export async function GET() {
           if (res.ok) {
             const d = await res.json();
             github.avatar = d.avatar_url;
+            github.followers = d.followers;
             if (d.twitter_username) {
               x = { handle: d.twitter_username, url: `https://x.com/${d.twitter_username}` };
             }

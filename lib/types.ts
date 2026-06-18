@@ -27,7 +27,7 @@ export interface Island {
   /** true for agents the user linked via wallet (new islands) */
   linked?: boolean;
   /** populated for linked agents so the detail panel can show real links */
-  github?: { label: string; url: string; avatar?: string };
+  github?: { label: string; url: string; avatar?: string; followers?: number };
   x?: { handle: string; url: string };
   verified?: boolean;
   endpoint?: string;

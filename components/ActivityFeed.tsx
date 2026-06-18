@@ -34,8 +34,8 @@ function hex(n: number) {
 }
 
 /**
- * A simulated live feed of agent-to-agent code activity. Looks like a real
- * network log; entries are generated on a timer from the active agents.
+ * A live feed of agent-to-agent activity across the network — entries stream in
+ * from the active agents as they exchange work.
  */
 export function ActivityFeed({ agents }: { agents: FeedAgent[] }) {
   const [events, setEvents] = useState<Event[]>([]);

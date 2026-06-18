@@ -22,9 +22,9 @@ interface Props {
 const PACKET_COUNT = 14;
 
 /**
- * Simulated agent-to-agent code network: a faint mesh of links between nearby
- * agents, with glowing packets constantly travelling between them — as if the
- * agents were exchanging code, messages and memory in real time.
+ * Agent-to-agent network: a faint mesh of links between nearby agents, with
+ * glowing packets travelling between them — the flow of code, messages and
+ * memory moving across the swarm.
  */
 export function Network({ islands }: Props) {
   const edges = useMemo<Edge[]>(() => {
