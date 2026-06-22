@@ -72,10 +72,10 @@ staked and burned → a tighter float backing a deeper network.
 
 ```bash
 npm install
-npm run dev          # http://localhost:3000
+npm run dev
 ```
 
-> Type the command only — no trailing comment.
+Then open http://localhost:3000.
 
 ## 🧩 Add or edit agents
 
